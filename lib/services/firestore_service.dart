@@ -83,10 +83,9 @@ class FirestoreService {
 
   // --- Challenges Collection ---
 
-
-  // Add Challenge
+  // Add Challenge (UPDATED: Uses .set to match ID)
   Future<void> addChallenge(Challenge challenge) async {
-    await _db.collection('challenges').add(challenge.toMap());
+    await _db.collection('challenges').doc(challenge.id).set(challenge.toMap());
   }
 
   // Get Challenges (with optional category filter)
@@ -124,11 +123,6 @@ class FirestoreService {
 
   // Initialize or Update Progress
   Future<void> updateUserProgress(UserProgress progress) async {
-    // We can use a composite ID or let Firestore generate one.
-    // If we want to easily find progress for a specific user and challenge, 
-    // it's often good to query. 
-    // If the ID in the model is empty, we add, otherwise we update.
-    
     if (progress.id.isEmpty) {
        await _db.collection('user_progress').add(progress.toMap());
     } else {

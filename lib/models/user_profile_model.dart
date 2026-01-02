@@ -17,6 +17,25 @@ class UserProfile {
     this.lastActiveDate,
   });
 
+  // --- NEW: copyWith Method ---
+  // This allows you to update specific fields easily
+  UserProfile copyWith({
+    String? email,
+    int? currentStreak,
+    int? totalCompletions,
+    List<String>? badges,
+    DateTime? lastActiveDate,
+  }) {
+    return UserProfile(
+      uid: this.uid,
+      email: email ?? this.email,
+      currentStreak: currentStreak ?? this.currentStreak,
+      totalCompletions: totalCompletions ?? this.totalCompletions,
+      badges: badges ?? this.badges,
+      lastActiveDate: lastActiveDate ?? this.lastActiveDate,
+    );
+  }
+
   factory UserProfile.fromFirestore(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>? ?? {};
     return UserProfile(
